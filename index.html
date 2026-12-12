@@ -93,11 +93,25 @@ section.block{padding:clamp(64px,8vw,104px) 0}
 .tabs button .n{margin-left:auto;font:500 12px "Geist Mono",monospace;letter-spacing:.04em;opacity:.7}
 .tabs button:hover{background:rgba(21,32,27,.05);color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--on)}
-.card{position:relative;border-radius:12px;background:var(--green);color:var(--on);padding:clamp(24px,3vw,40px);min-height:420px;display:flex;flex-direction:column;overflow:hidden}
+.card{position:relative;border-radius:12px;background:var(--sc,var(--green));transition:background-color .45s var(--ease);color:var(--on);padding:clamp(24px,3vw,40px);min-height:420px;display:flex;flex-direction:column;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,241,234,.12) 1px,transparent 1.3px);background-size:20px 20px;pointer-events:none}
 .card>*{position:relative}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.card .big{width:clamp(72px,8vw,112px);height:auto;fill:var(--on)}
+.card .big{width:clamp(72px,8vw,112px);height:auto;fill:var(--on);overflow:visible}
+.card .big,.card .big path{transform-box:fill-box;transform-origin:center}
+.card[data-s=solar]{--sc:#8a4a12}.card[data-s=water]{--sc:#0f3d63}.card[data-s=energy]{--sc:#25307a}
+.card[data-s=minerals]{--sc:#3d3833}.card[data-s=pharma]{--sc:#0e4a40}.card[data-s=other]{--sc:#3d2b60}
+.card[data-s=solar] .big{animation:spin 14s linear infinite}
+.card[data-s=water] .big{animation:drip 2.4s ease-in-out infinite}
+.card[data-s=energy] .big{animation:zap 2.2s steps(1,end) infinite}
+.card[data-s=minerals] .big{animation:rock 3.2s ease-in-out infinite}
+.card[data-s=pharma] .big{animation:beat 1.6s ease-in-out infinite}
+.card[data-s=other] .big path:last-child{animation:turn 3s var(--ease) infinite}
+@keyframes drip{0%,100%{transform:translateY(-6%) scale(1,1)}50%{transform:translateY(6%) scale(1.04,.96)}}
+@keyframes zap{0%,62%,70%,100%{opacity:1}64%,68%{opacity:.25}}
+@keyframes rock{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.12)}28%{transform:scale(.97)}}
+@keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 .card .count{font:500 12px "Geist Mono",monospace;letter-spacing:.04em;color:var(--on2)}
 .card h3{font-size:clamp(32px,3vw,44px);letter-spacing:-.02em;margin-top:auto;padding-top:40px}
 .card p{margin-top:12px;font-size:17px;line-height:1.5;max-width:44ch;color:var(--on)}
@@ -142,16 +156,16 @@ section.block{padding:clamp(64px,8vw,104px) 0}
 .qa details p{padding:0 48px 24px 0;color:var(--ink2);font-size:17px;max-width:60ch}
 
 /* footer */
-footer{background:var(--green);color:var(--on);padding:clamp(64px,8vw,96px) 0 32px}
+footer{background:#000;color:var(--on);padding:clamp(64px,8vw,96px) 0 32px}
 footer .tag{color:var(--on2)}
 .pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .pick button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(242,241,234,.3);background:transparent;color:var(--on);cursor:pointer;font-size:15px;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
 .pick button:hover{border-color:var(--on)}
-.pick button[aria-pressed=true]{background:var(--on);color:var(--green);border-color:var(--on)}
+.pick button[aria-pressed=true]{background:var(--on);color:#000;border-color:var(--on)}
 .send{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding-bottom:56px;border-bottom:1px solid rgba(242,241,234,.15)}
 .send span{color:var(--on2);font-size:14px}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:32px;padding-top:40px}
-.flogo{display:flex;align-items:center;gap:12px}
+.flogo{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
 .flogo .mark{width:64px;height:64px}
 .flogo .word{font-size:18px}
 .legal{margin-top:16px;font-size:13px;line-height:1.5;color:var(--on2);max-width:46ch}
@@ -272,12 +286,12 @@ footer ul.links a:hover{color:var(--on)}
     <h2><span class="en">What is your project about?</span><span class="fr">Sur quoi porte votre projet ?</span></h2>
     <div class="pick" id="pick" role="group" aria-label="Sector"></div>
     <div class="send">
-      <a class="btn" id="mail" href="mailto:cypherpunkspace@pm.me"><span id="mailLabel"></span><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a class="btn" id="mail" href="mailto:cypherpunkspace@pm.me" target="_top"><span id="mailLabel"></span><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
       <span>cypherpunkspace@pm.me</span>
     </div>
     <div class="fgrid">
       <div>
-        <div class="flogo"><svg class="mark" viewBox="0 0 100 100" shape-rendering="geometricPrecision" aria-hidden="true"><defs><mask id="cpm-foot" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path class="e-saw" d="M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z" fill="#000"/></mask></defs><g fill="#fff"><polygon points="50.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06" mask="url(#cpm-foot)"/><circle cx="50" cy="50" r="10.7"/><g class="e-orbit"><circle cx="50" cy="50" r="24.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="59.41" cy="27.27" r="5.0"/><circle cx="72.73" cy="59.41" r="5.0"/><circle cx="40.59" cy="72.73" r="5.0"/><circle cx="27.27" cy="40.59" r="5.0"/></g></g></svg><span class="word">Cypherpunk</span></div>
+        <a class="flogo" href="#top" aria-label="Cypherpunk Infra, back to top"><svg class="mark" viewBox="0 0 100 100" shape-rendering="geometricPrecision" aria-hidden="true"><defs><mask id="cpm-foot" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path class="e-saw" d="M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z" fill="#000"/></mask></defs><g fill="#fff"><polygon points="50.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06" mask="url(#cpm-foot)"/><circle cx="50" cy="50" r="10.7"/><g class="e-orbit"><circle cx="50" cy="50" r="24.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="59.41" cy="27.27" r="5.0"/><circle cx="72.73" cy="59.41" r="5.0"/><circle cx="40.59" cy="72.73" r="5.0"/><circle cx="27.27" cy="40.59" r="5.0"/></g></g></svg><span class="word">Cypherpunk</span></a>
         <p class="legal">Gabon</p>
         <p class="legal"><span class="tbd"><span class="en">Company name, RCCM, NIF and registered office to add once the Gabonese company is registered</span><span class="fr">Raison sociale, RCCM, NIF et siège social à compléter après l'immatriculation de la société gabonaise</span></span></p>
       </div>
@@ -292,7 +306,7 @@ footer ul.links a:hover{color:var(--on)}
       <div class="col">
         <span class="tag">Contact</span>
         <ul class="links">
-          <li><a href="mailto:cypherpunkspace@pm.me">cypherpunkspace@pm.me</a></li>
+          <li><a href="mailto:cypherpunkspace@pm.me" target="_top">cypherpunkspace@pm.me</a></li>
           <li><span class="tbd"><span class="en">Phone to add</span><span class="fr">Téléphone à compléter</span></span></li>
         </ul>
       </div>
@@ -345,7 +359,7 @@ footer ul.links a:hover{color:var(--on)}
   const showSector = (i, anim) => {
     sec = i; const s = sectors[i];
     tBtns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
-    card.setAttribute('aria-labelledby', 't-' + s[0]);
+    card.setAttribute('aria-labelledby', 't-' + s[0]); card.dataset.s = s[0];
     const fill = () => {
       document.getElementById('cIcon').innerHTML = icons[s[0]];
       document.getElementById('cCount').textContent = `0${i + 1} / 0${sectors.length}`;
@@ -392,7 +406,7 @@ footer ul.links a:hover{color:var(--on)}
   arrowKeys(nav2, sBtns, showStep, () => st);
 
   /* questions */
-  document.getElementById('qa').innerHTML = qa.map((q, i) => `<details${i === 0 ? ' open' : ''}><summary>${bi(...q[0])}<i aria-hidden="true"></i></summary><p>${bi(...q[1])}</p></details>`).join('');
+  document.getElementById('qa').innerHTML = qa.map((q, i) => `<details><summary>${bi(...q[0])}<i aria-hidden="true"></i></summary><p>${bi(...q[1])}</p></details>`).join('');
 
   /* contact: pick a sector, the email subject follows */
   const pick = document.getElementById('pick'), mail = document.getElementById('mail'), mailLabel = document.getElementById('mailLabel');
