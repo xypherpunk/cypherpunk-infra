@@ -69,6 +69,8 @@ main .qa details[open] summary i::before,main .qa details[open] summary i::after
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 6px 0 14px}
 .logo{display:flex;align-items:center;gap:10px;min-height:44px}
 .mark{width:34px;height:34px;flex:none}
+.logo .mark{animation:navglow 2.4s ease-in-out infinite}
+@keyframes navglow{0%,100%{filter:drop-shadow(0 0 1px rgba(239,106,43,.25))}50%{filter:drop-shadow(0 0 4px rgba(255,150,90,.95)) drop-shadow(0 0 10px rgba(239,106,43,.6))}}
 .word{font:400 13px/1 Michroma,"Geist",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 #menuBtn{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;transition:background-color .2s var(--ease)}
 #menuBtn:hover{background:rgba(255,255,255,.08)}
@@ -189,10 +191,10 @@ footer .tag{color:var(--on2)}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:32px;padding-top:40px}
 .flogo{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
 .flogo .mark{width:64px;height:64px;animation:logohit 2.8s ease-in-out infinite}
-.send::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,rgba(239,106,43,.9),rgba(239,106,43,.25) 30%,rgba(239,106,43,.08) 70%,transparent);pointer-events:none}
-.send::before{content:"";position:absolute;left:0;bottom:-1.5px;width:26%;height:2px;border-radius:2px;background:linear-gradient(90deg,#ef6a2b,#ffc29a 35%,rgba(239,106,43,.6) 70%,transparent);box-shadow:0 0 12px 2px rgba(239,106,43,.7),0 0 36px 6px rgba(239,106,43,.25);pointer-events:none;animation:beam 2.8s cubic-bezier(.55,0,.45,1) infinite}
+.send::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,#ff8a4c,rgba(239,106,43,.5) 30%,rgba(239,106,43,.15) 70%,transparent);box-shadow:0 0 8px rgba(239,106,43,.45);pointer-events:none}
+.send::before{content:"";position:absolute;left:0;bottom:-2px;width:26%;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff,#ffe1c8 12%,#ff9a5c 35%,#ef6a2b 60%,rgba(239,106,43,.5) 82%,transparent);box-shadow:0 0 8px 2px rgba(255,170,110,1),0 0 24px 6px rgba(239,106,43,.85),0 0 64px 16px rgba(239,106,43,.4);pointer-events:none;animation:beam 2.8s cubic-bezier(.55,0,.45,1) infinite}
 @keyframes beam{0%{transform:translateX(385%);opacity:0}12%{opacity:1}82%{opacity:1}96%,100%{transform:translateX(0);opacity:0}}
-@keyframes logohit{0%,78%{filter:drop-shadow(0 0 0 rgba(239,106,43,0))}90%{filter:drop-shadow(0 0 6px rgba(239,106,43,.95)) drop-shadow(0 0 18px rgba(239,106,43,.5))}100%{filter:drop-shadow(0 0 0 rgba(239,106,43,0))}}
+@keyframes logohit{0%,78%{filter:drop-shadow(0 0 0 rgba(239,106,43,0))}90%{filter:drop-shadow(0 0 4px #ffb27a) drop-shadow(0 0 12px rgba(239,106,43,1)) drop-shadow(0 0 28px rgba(239,106,43,.6))}100%{filter:drop-shadow(0 0 0 rgba(239,106,43,0))}}
 .flogo .word{font-size:18px}
 .legal{margin-top:16px;font-size:13px;line-height:1.5;color:var(--on2);max-width:46ch}
 .tbd{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;background:#3a2c16;color:#f2d79e}
@@ -481,6 +483,23 @@ footer ul.links a:hover{color:var(--on)}
   const place = () => { root.style.setProperty('--navtop', Math.max(16, 56 - scrollY) + 'px'); ticking = false; };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
   place();
+
+  /* browser tab icon: turns and glows like the logos on the page */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fav = document.querySelector('link[rel=icon]');
+    const O = "50.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06", S = "M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z", D = "<circle cx=\"59.41\" cy=\"27.27\" r=\"5.6\"/><circle cx=\"72.73\" cy=\"59.41\" r=\"5.6\"/><circle cx=\"40.59\" cy=\"72.73\" r=\"5.6\"/><circle cx=\"27.27\" cy=\"40.59\" r=\"5.6\"/>";
+    const t0 = performance.now();
+    const draw = () => {
+      const t = (performance.now() - t0) / 1000, a = (t * 36) % 360, b = (t * 60) % 360, p = .5 - .5 * Math.cos(t * 2 * Math.PI / 2.4);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 116 116"><style>svg{color:#000}@media (prefers-color-scheme:dark){svg{color:#fff}}</style>`
+        + `<defs><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="${(2 + 4 * p).toFixed(2)}" flood-color="#ef6a2b" flood-opacity="${(.35 + .65 * p).toFixed(2)}"/></filter>`
+        + `<mask id="m" maskUnits="userSpaceOnUse" x="-8" y="-8" width="116" height="116"><rect x="-8" y="-8" width="116" height="116" fill="#fff"/><path d="${S}" fill="#000" transform="rotate(${-a} 50 50)"/></mask></defs>`
+        + `<g fill="currentColor" filter="url(#g)"><polygon points="${O}" mask="url(#m)"/><circle cx="50" cy="50" r="10.7"/>`
+        + `<g transform="rotate(${b} 50 50)"><circle cx="50" cy="50" r="24.6" fill="none" stroke="currentColor" stroke-width="2.8"/>${D}</g></g></svg>`;
+      fav.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    };
+    draw(); setInterval(draw, 125);
+  }
 
   /* hero: coloured light behind vertical glass strips (WebGL) */
   const cv = document.getElementById('glass');
