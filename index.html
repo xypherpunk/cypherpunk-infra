@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<title>Cypherpunk Infra</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cstyle%3Esvg%7Bcolor:%23000%7D%40media (prefers-color-scheme:dark)%7Bsvg%7Bcolor:%23fff%7D%7D%3C/style%3E%3Cdefs%3E%3Cmask id=%22f%22 maskUnits=%22userSpaceOnUse%22 x=%220%22 y=%220%22 width=%22100%22 height=%22100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23fff%22/%3E%3Cpath class=%22e-saw%22 d=%22M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z%22 fill=%22%23000%22/%3E%3C/mask%3E%3C/defs%3E%3Cg fill=%22currentColor%22%3E%3Cpolygon points=%2250.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06%22 mask=%22url(%23f)%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2210.7%22/%3E%3Cg class=%22e-orbit%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2224.6%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222.8%22/%3E%3Ccircle cx=%2259.41%22 cy=%2227.27%22 r=%225.6%22/%3E%3Ccircle cx=%2272.73%22 cy=%2259.41%22 r=%225.6%22/%3E%3Ccircle cx=%2240.59%22 cy=%2272.73%22 r=%225.6%22/%3E%3Ccircle cx=%2227.27%22 cy=%2240.59%22 r=%225.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="claude:search" content="Short English and French website for a multi-sector project aggregator working in Gabon. A near-black opening screen shows coloured light drifting behind vertical glass strips, with a serif headline. Below, three interactive sections: a sector explorer with tabs, a four-step project walkthrough with next and previous buttons, and expandable questions, then a green contact footer where you pick a sector to write about.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cypherpunk Infra brings together specialist partners in solar, water, energy, minerals and pharmaceuticals to deliver projects in Gabon under one contract.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Michroma&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f2f1ea;--card:#fbfbf7;--ink:#15201b;--ink2:rgba(21,32,27,.68);--line:rgba(21,32,27,.12);--green:#0e3a2f;--green2:#164a3c;--on:#f2f1ea;--on2:rgba(242,241,234,.7);--acc:#ef6a2b;--ease:cubic-bezier(.2,.7,.2,1);--navtop:56px;--pad:clamp(16px,2.5vw,32px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:root[data-l=fr] .en,:root[data-l=en] .fr{display:none!important}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3,p{margin:0;font-weight:400}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:var(--pad)}
+.tag{font:500 12px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.tag::before{content:"[ "}.tag::after{content:" ]"}
+h2{font-size:clamp(32px,3.4vw,46px);line-height:1.08;letter-spacing:-.025em;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:4px;background:var(--acc);color:#140b05;font:500 12px/1 "Geist Mono",monospace;letter-spacing:.04em;text-transform:uppercase;transition:background-color .2s var(--ease)}
+.btn:hover{background:#f47f45}
+.btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+section.block{padding:clamp(64px,8vw,104px) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head p{color:var(--ink2);max-width:34ch}
+
+/* language bar */
+.langbar{height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--pad);background:#000004;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.7)}
+.langbar .l{display:flex;align-items:center;gap:12px}
+.langbar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+.seg{display:inline-flex;padding:2px;border-radius:8px;background:#1a1a1e;border:1px solid rgba(255,255,255,.08)}
+.seg button{min-height:32px;min-width:44px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:rgba(255,255,255,.7);cursor:pointer;font-size:13px;font-weight:500;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.seg button[aria-pressed=true]{background:#fff;color:#111}
+.seg button:not([aria-pressed=true]):hover{color:#fff}
+.draft{color:#e9c58a}
+
+/* nav */
+.nav{position:fixed;top:var(--navtop);left:50%;transform:translateX(-50%);z-index:20;width:min(440px,calc(100% - 24px));background:rgba(10,10,12,.9);color:#fff;border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px;padding:0 6px 0 14px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px}
+.mark{width:34px;height:34px;flex:none}
+.word{font:400 13px/1 Michroma,"Geist",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#menuBtn{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;transition:background-color .2s var(--ease)}
+#menuBtn:hover{background:rgba(255,255,255,.08)}
+#menuBtn i{position:relative;width:22px;height:10px}
+#menuBtn i::before,#menuBtn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:#fff;border-radius:1px;transition:transform .25s var(--ease),top .25s var(--ease)}
+#menuBtn i::before{top:0}#menuBtn i::after{top:8.5px}
+.nav.open #menuBtn i::before{top:4.25px;transform:rotate(45deg)}
+.nav.open #menuBtn i::after{top:4.25px;transform:rotate(-45deg)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
+.nav.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.panel ul{list-style:none;margin:0;padding:8px 8px 4px;border-top:1px solid rgba(255,255,255,.08)}
+.panel li a{display:flex;align-items:center;min-height:48px;padding:0 12px;border-radius:10px;font-size:20px;letter-spacing:-.01em;transition:background-color .2s var(--ease)}
+.panel li a:hover{background:#222}
+.panel .cta-row{padding:8px 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.5);flex-wrap:wrap}
+.pillbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:20px;background:#fff;color:#111;font-size:14px;font-weight:500}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 44px);min-height:600px;background:#000004;color:#fff;overflow:hidden}
+.hero canvas,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .fallback{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12.5%),radial-gradient(20% 40% at 60% 15%,rgba(239,106,43,.5),transparent 70%),radial-gradient(22% 45% at 84% 30%,rgba(40,80,240,.45),transparent 70%),#000004}
+.hero .emb{position:absolute;right:clamp(24px,10vw,180px);top:44%;width:min(38vh,24vw);height:auto;translate:0 -50%;opacity:0;animation:embin 1.6s var(--ease) .25s forwards;pointer-events:none}
+.e-saw,.e-orbit{transform-box:view-box;transform-origin:50px 50px}
+.e-saw{animation:spin 10s linear infinite reverse}
+.e-orbit{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes embin{from{opacity:0;scale:.92}to{opacity:.92;scale:1}}
+@media(max-width:760px){.hero .emb{width:40vw;top:28%;right:24px}}
+.hero .inner{position:absolute;left:0;right:0;bottom:clamp(48px,11vh,120px)}
+.hero h1{font:400 clamp(52px,6.6vw,88px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;max-width:10em}
+.hero h1 em{font-style:italic}
+.hero .row{display:flex;align-items:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.wbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:2px;background:#fff;color:#000;font-size:14px;font-weight:500;transition:background-color .2s var(--ease)}
+.wbtn:hover{background:#e6e6e6}
+.hero .row p{max-width:40ch;font-size:15px;line-height:1.45;color:rgba(255,255,255,.72)}
+.hero .inner>*{opacity:0;transform:translateY(12px);animation:up .9s var(--ease) forwards}
+.hero .inner .row{animation-delay:.15s}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* sector explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;margin-top:40px}
+.tabs{display:grid;gap:4px;align-content:start}
+.tabs button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:0 16px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:clamp(20px,1.8vw,24px);letter-spacing:-.015em;color:var(--ink2);text-align:left;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.tabs button svg{width:20px;height:20px;fill:currentColor;flex:none}
+.tabs button .n{margin-left:auto;font:500 12px "Geist Mono",monospace;letter-spacing:.04em;opacity:.7}
+.tabs button:hover{background:rgba(21,32,27,.05);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--on)}
+.card{position:relative;border-radius:12px;background:var(--green);color:var(--on);padding:clamp(24px,3vw,40px);min-height:420px;display:flex;flex-direction:column;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(242,241,234,.12) 1px,transparent 1.3px);background-size:20px 20px;pointer-events:none}
+.card>*{position:relative}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card .big{width:clamp(72px,8vw,112px);height:auto;fill:var(--on)}
+.card .count{font:500 12px "Geist Mono",monospace;letter-spacing:.04em;color:var(--on2)}
+.card h3{font-size:clamp(32px,3vw,44px);letter-spacing:-.02em;margin-top:auto;padding-top:40px}
+.card p{margin-top:12px;font-size:17px;line-height:1.5;max-width:44ch;color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.chips li{padding:6px 12px;border-radius:999px;border:1px solid rgba(242,241,234,.25);font-size:13px;color:var(--on2)}
+.card .btn{margin-top:28px;align-self:flex-start}
+.card .fade{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.card.swap .fade{opacity:0;transform:translateY(6px)}
+
+/* step-through */
+.how{background:#e9e8df}
+.stepnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px}
+.stepnav button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 16px 16px;border:0;border-radius:8px;background:var(--card);cursor:pointer;text-align:left;transition:background-color .2s var(--ease)}
+.stepnav button::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 2px 2px;background:var(--line)}
+.stepnav button::after{content:"";position:absolute;left:16px;top:0;height:3px;width:0;border-radius:0 0 2px 2px;background:var(--acc);transition:width .4s var(--ease)}
+.stepnav button.done::after,.stepnav button[aria-selected=true]::after{width:calc(100% - 32px)}
+.stepnav .n{font:500 12px "Geist Mono",monospace;letter-spacing:.04em;color:var(--acc)}
+.stepnav b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.stepnav button[aria-selected=true]{background:var(--ink);color:var(--on)}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center;margin-top:8px;padding:clamp(24px,3vw,40px);border-radius:8px;background:var(--card);min-height:200px}
+.stage .num{font:400 clamp(72px,9vw,128px)/1 "Instrument Serif",Georgia,serif;color:var(--acc)}
+.stage h3{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em}
+.stage p{margin-top:10px;color:var(--ink2);font-size:17px;max-width:50ch}
+.arrows{display:flex;gap:8px}
+.arrows button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;transition:background-color .2s var(--ease)}
+.arrows button:hover:not(:disabled){background:rgba(21,32,27,.06)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.arrows svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.stage .fade{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.stage.swap .fade{opacity:0;transform:translateY(6px)}
+
+/* questions */
+.qa{max-width:880px;margin-top:40px;border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;cursor:pointer;list-style:none;font-size:clamp(19px,1.7vw,22px);letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);transition:background-color .2s var(--ease),transform .3s var(--ease)}
+.qa summary i::before,.qa summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;background:var(--on)}
+.qa summary i::after{transform:rotate(90deg);transition:transform .3s var(--ease)}
+.qa details[open] summary i{background:var(--acc)}
+.qa details[open] summary i::after{transform:rotate(0)}
+.qa details p{padding:0 48px 24px 0;color:var(--ink2);font-size:17px;max-width:60ch}
+
+/* footer */
+footer{background:var(--green);color:var(--on);padding:clamp(64px,8vw,96px) 0 32px}
+footer .tag{color:var(--on2)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.pick button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(242,241,234,.3);background:transparent;color:var(--on);cursor:pointer;font-size:15px;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.pick button:hover{border-color:var(--on)}
+.pick button[aria-pressed=true]{background:var(--on);color:var(--green);border-color:var(--on)}
+.send{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding-bottom:56px;border-bottom:1px solid rgba(242,241,234,.15)}
+.send span{color:var(--on2);font-size:14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,.6fr));gap:32px;padding-top:40px}
+.flogo{display:flex;align-items:center;gap:12px}
+.flogo .mark{width:64px;height:64px}
+.flogo .word{font-size:18px}
+.legal{margin-top:16px;font-size:13px;line-height:1.5;color:var(--on2);max-width:46ch}
+.tbd{display:inline-block;font-size:12px;padding:2px 8px;border-radius:4px;background:#3a2c16;color:#f2d79e}
+footer .col .tag{display:block;margin-bottom:16px}
+footer ul.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer ul.links li{color:var(--on2);overflow-wrap:anywhere}
+footer ul.links a:hover{color:var(--on)}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;font-size:12px;color:var(--on2)}
+
+@media(max-width:860px){.explorer{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:72px;font-size:16px;padding:10px 12px}.tabs button .n{display:none}.card{min-height:0}.stepnav{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.langbar .draft{display:none}.hero h1{font-size:48px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:minmax(0,1fr)}.qa details p{padding-right:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.hero .inner>*{opacity:1;transform:none}.hero .emb{opacity:.92}}
+</style>
+</head>
+<body>
+
+<div class="langbar" role="region" aria-label="Language">
+  <div class="l">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+    <span class="en">Read this page in</span><span class="fr">Lire cette page en</span>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">English</button>
+      <button type="button" data-set="fr" aria-pressed="false">Français</button>
+    </div>
+  </div>
+  <span class="draft"><span class="en">Draft, not published</span><span class="fr">Brouillon, non publié</span></span>
+</div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Cypherpunk Infra">
+      <svg class="mark" viewBox="0 0 100 100" shape-rendering="geometricPrecision" aria-hidden="true"><defs><mask id="cpm-nav" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path class="e-saw" d="M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z" fill="#000"/></mask></defs><g fill="#fff"><polygon points="50.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06" mask="url(#cpm-nav)"/><circle cx="50" cy="50" r="10.7"/><g class="e-orbit"><circle cx="50" cy="50" r="24.6" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="59.41" cy="27.27" r="5.6"/><circle cx="72.73" cy="59.41" r="5.6"/><circle cx="40.59" cy="72.73" r="5.6"/><circle cx="27.27" cy="40.59" r="5.6"/></g></g></svg>
+      <span class="word">Cypherpunk</span>
+    </a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="panel" aria-label="Menu"><i aria-hidden="true"></i></button>
+  </div>
+  <div class="panel" id="panel">
+    <div>
+      <ul id="menuList"></ul>
+      <div class="cta-row">
+        <span>cypherpunkspace@pm.me</span>
+        <a class="pillbtn" href="#contact"><span class="en">Write to us</span><span class="fr">Nous écrire</span></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="fallback" aria-hidden="true"></div>
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <svg class="emb" viewBox="0 0 100 100" shape-rendering="geometricPrecision" aria-hidden="true"><defs><mask id="cpm-hero" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path class="e-saw" d="M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z" fill="#000"/></mask></defs><g fill="#fff"><polygon points="50.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06" mask="url(#cpm-hero)"/><circle cx="50" cy="50" r="10.7"/><g class="e-orbit"><circle cx="50" cy="50" r="24.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="59.41" cy="27.27" r="5.0"/><circle cx="72.73" cy="59.41" r="5.0"/><circle cx="40.59" cy="72.73" r="5.0"/><circle cx="27.27" cy="40.59" r="5.0"/></g></g></svg>
+  <div class="inner wrap">
+    <h1><span class="en">Multi-sector projects, <em>delivered</em> in Gabon</span><span class="fr">Projets multisectoriels, <em>réalisés</em> au Gabon</span></h1>
+    <div class="row">
+      <a class="wbtn" href="#sectors"><span class="en">Explore the sectors</span><span class="fr">Voir les secteurs</span></a>
+      <p><span class="en">We bring together specialist partners and deliver each project under one contract.</span><span class="fr">Nous réunissons des partenaires spécialisés et réalisons chaque projet sous un seul contrat.</span></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="sectors">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="tag"><span class="en">Sectors</span><span class="fr">Secteurs</span></span>
+          <h2><span class="en">Pick a sector</span><span class="fr">Choisissez un secteur</span></h2>
+        </div>
+        <p><span class="en">One way of working, whichever sector the project is in.</span><span class="fr">Une seule méthode, quel que soit le secteur du projet.</span></p>
+      </div>
+      <div class="explorer">
+        <div class="tabs" role="tablist" id="tabs" aria-label="Sectors"></div>
+        <div class="card" id="card" role="tabpanel">
+          <div class="top fade"><svg class="big" id="cIcon" viewBox="0 0 64 64" aria-hidden="true"></svg><span class="count" id="cCount"></span></div>
+          <h3 class="fade" id="cName"></h3>
+          <p class="fade" id="cDesc"></p>
+          <ul class="chips fade" id="cChips"></ul>
+          <a class="btn" id="cBtn" href="#contact"><span class="en">Discuss this sector</span><span class="fr">Parler de ce secteur</span><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block how" id="how">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="tag"><span class="en">How it works</span><span class="fr">Comment ça marche</span></span>
+          <h2><span class="en">Four steps, every project</span><span class="fr">Quatre étapes, chaque projet</span></h2>
+        </div>
+        <p><span class="en">Click a step, or use the arrows.</span><span class="fr">Cliquez sur une étape, ou utilisez les flèches.</span></p>
+      </div>
+      <div class="stepnav" role="tablist" id="stepnav" aria-label="Steps"></div>
+      <div class="stage" id="stage" role="tabpanel">
+        <span class="num fade" id="sNum"></span>
+        <div class="fade"><h3 id="sTitle"></h3><p id="sText"></p></div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Previous step"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button>
+          <button type="button" id="next" aria-label="Next step"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="questions">
+    <div class="wrap">
+      <span class="tag"><span class="en">Questions</span><span class="fr">Questions</span></span>
+      <h2><span class="en">What you should know</span><span class="fr">Ce qu'il faut savoir</span></h2>
+      <div class="qa" id="qa"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="tag"><span class="en">Contact</span><span class="fr">Contact</span></span>
+    <h2><span class="en">What is your project about?</span><span class="fr">Sur quoi porte votre projet ?</span></h2>
+    <div class="pick" id="pick" role="group" aria-label="Sector"></div>
+    <div class="send">
+      <a class="btn" id="mail" href="mailto:cypherpunkspace@pm.me"><span id="mailLabel"></span><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <span>cypherpunkspace@pm.me</span>
+    </div>
+    <div class="fgrid">
+      <div>
+        <div class="flogo"><svg class="mark" viewBox="0 0 100 100" shape-rendering="geometricPrecision" aria-hidden="true"><defs><mask id="cpm-foot" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><path class="e-saw" d="M50.00 7.80L62.29 16.69L66.15 11.01L74.10 23.93L79.84 20.16L82.24 35.14L88.99 33.85L85.47 48.61L92.20 50.00L83.31 62.29L88.99 66.15L76.07 74.10L79.84 79.84L64.86 82.24L66.15 88.99L51.39 85.47L50.00 92.20L37.71 83.31L33.85 88.99L25.90 76.07L20.16 79.84L17.76 64.86L11.01 66.15L14.53 51.39L7.80 50.00L16.69 37.71L11.01 33.85L23.93 25.90L20.16 20.16L35.14 17.76L33.85 11.01L48.61 14.53Z" fill="#000"/></mask></defs><g fill="#fff"><polygon points="50.00,2.00 83.94,16.06 98.00,50.00 83.94,83.94 50.00,98.00 16.06,83.94 2.00,50.00 16.06,16.06" mask="url(#cpm-foot)"/><circle cx="50" cy="50" r="10.7"/><g class="e-orbit"><circle cx="50" cy="50" r="24.6" fill="none" stroke="#fff" stroke-width="1.5"/><circle cx="59.41" cy="27.27" r="5.0"/><circle cx="72.73" cy="59.41" r="5.0"/><circle cx="40.59" cy="72.73" r="5.0"/><circle cx="27.27" cy="40.59" r="5.0"/></g></g></svg><span class="word">Cypherpunk</span></div>
+        <p class="legal">Gabon</p>
+        <p class="legal"><span class="tbd"><span class="en">Company name, RCCM, NIF and registered office to add once the Gabonese company is registered</span><span class="fr">Raison sociale, RCCM, NIF et siège social à compléter après l'immatriculation de la société gabonaise</span></span></p>
+      </div>
+      <div class="col">
+        <span class="tag">Pages</span>
+        <ul class="links">
+          <li><a href="#sectors"><span class="en">Sectors</span><span class="fr">Secteurs</span></a></li>
+          <li><a href="#how"><span class="en">How it works</span><span class="fr">Comment ça marche</span></a></li>
+          <li><a href="#questions">Questions</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <span class="tag">Contact</span>
+        <ul class="links">
+          <li><a href="mailto:cypherpunkspace@pm.me">cypherpunkspace@pm.me</a></li>
+          <li><span class="tbd"><span class="en">Phone to add</span><span class="fr">Téléphone à compléter</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot"><span>© 2026 Cypherpunk Infra</span><span>Gabon</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const L = () => root.dataset.l === 'fr' ? 1 : 0;
+  const bi = (en, fr) => `<span class="en">${en}</span><span class="fr">${fr}</span>`;
+  const icons = {
+    solar: '<circle cx="32" cy="32" r="14"/><path d="M28 0h8v12h-8zM28 52h8v12h-8zM0 28h12v8H0zM52 28h12v8H52zM8.4 14.1l5.7-5.7 8.5 8.5-5.7 5.7zM41.4 47.1l5.7-5.7 8.5 8.5-5.7 5.7zM8.4 49.9l8.5-8.5 5.7 5.7-8.5 8.5zM41.4 16.9l8.5-8.5 5.7 5.7-8.5 8.5z"/>',
+    water: '<path d="M32 0 52 30a22 22 0 1 1-40 0z"/>',
+    energy: '<path d="M38 0 10 36h20l-6 28 30-38H34z"/>',
+    minerals: '<path d="M14 4h36l14 18L32 62 0 22zM10 22l22 32 22-32H44L32 8 20 22z" fill-rule="evenodd"/><path d="M20 22h24L32 40z"/>',
+    pharma: '<path d="M22 0h20v22h22v20H42v22H22V42H0V22h22z"/>',
+    other: '<path d="M0 0h28v28H0zM36 0h28v28H36zM0 36h28v28H0z"/><path d="M46 36h8v10h10v8H54v10h-8V54H36v-8h10z"/>'
+  };
+
+  /* sectors: key, name, description, work items */
+  const sectors = [
+    ['solar', ['Solar', 'Solaire'], ['Solar power and solar pumping, from site study to installation, with specialist partners.', 'Énergie et pompage solaires, de l\'étude du site à l\'installation, avec des partenaires spécialisés.'], [['Solar power', 'Énergie solaire'], ['Solar pumping', 'Pompage solaire'], ['Site study', 'Étude du site'], ['Installation', 'Installation']]],
+    ['water', ['Water', 'Eau'], ['Water wells, pumping and distribution, from survey to handover.', 'Forages, pompage et distribution d\'eau, de l\'étude à la remise de l\'ouvrage.'], [['Water wells', 'Forages'], ['Pumping', 'Pompage'], ['Distribution', 'Distribution'], ['Handover', 'Remise']]],
+    ['energy', ['Energy', 'Énergie'], ['Power generation and distribution projects, delivered with experienced partners.', 'Projets de production et de distribution d\'électricité, réalisés avec des partenaires expérimentés.'], [['Generation', 'Production'], ['Distribution', 'Distribution']]],
+    ['minerals', ['Minerals', 'Mines'], ['Equipment, services and logistics for mineral projects, through licensed partners.', 'Matériel, services et logistique pour les projets miniers, avec des partenaires agréés.'], [['Equipment', 'Matériel'], ['Services', 'Services'], ['Logistics', 'Logistique']]],
+    ['pharma', ['Pharmaceuticals', 'Pharmacie'], ['Supply and health projects, through partners holding the required approvals.', 'Approvisionnement et projets de santé, avec des partenaires disposant des agréments requis.'], [['Supply', 'Approvisionnement'], ['Health projects', 'Projets de santé']]],
+    ['other', ['Other sectors', 'Autres secteurs'], ['Wherever a project in Gabon needs several specialists, we assemble the team.', 'Partout où un projet au Gabon exige plusieurs spécialistes, nous constituons l\'équipe.'], [['Multi-specialist projects', 'Projets multi-spécialistes']]]
+  ];
+  const steps = [
+    [['Identify', 'Identifier'], ['We find the tender or project and read what the client needs.', 'Nous repérons l\'appel d\'offres ou le projet et analysons les besoins du client.']],
+    [['Assemble', 'Réunir'], ['We choose the specialist partners the work requires and agree who does what.', 'Nous choisissons les partenaires spécialisés requis et répartissons les rôles.']],
+    [['Contract', 'Contracter'], ['We sign with the client and answer for the result. The client deals with one party.', 'Nous signons avec le client et répondons du résultat. Le client traite avec un seul interlocuteur.']],
+    [['Deliver', 'Réaliser'], ['The work is done, documented and handed over, with Gabonese staff hired and trained on the project.', 'Les travaux sont réalisés, documentés et remis, avec du personnel gabonais recruté et formé sur le projet.']]
+  ];
+  const qa = [
+    [['Who signs the contract and answers for the result?', 'Qui signe le contrat et répond du résultat ?'], ['We do. The client deals with one party, not with each partner.', 'Nous. Le client traite avec un seul interlocuteur, pas avec chaque partenaire.']],
+    [['Who are your partners?', 'Qui sont vos partenaires ?'], ['Specialist companies chosen for each project. We name them only with their written consent, and their past projects are presented as theirs.', 'Des entreprises spécialisées choisies pour chaque projet. Nous ne les nommons qu\'avec leur accord écrit, et leurs références sont présentées comme les leurs.']],
+    [['Do you hire in Gabon?', 'Recrutez-vous au Gabon ?'], ['Yes. Gabonese staff are hired and trained on every project.', 'Oui. Du personnel gabonais est recruté et formé sur chaque projet.']],
+    [['How do we start?', 'Comment commencer ?'], ['Write to us with the project, its location and its timeline.', 'Écrivez-nous en précisant le projet, sa localisation et son calendrier.']]
+  ];
+
+  /* sector explorer */
+  const tabs = document.getElementById('tabs'), card = document.getElementById('card');
+  tabs.innerHTML = sectors.map((s, i) => `<button type="button" role="tab" id="t-${s[0]}" aria-controls="card" aria-selected="false" data-i="${i}"><svg viewBox="0 0 64 64" aria-hidden="true">${icons[s[0]]}</svg>${bi(...s[1])}<span class="n">0${i + 1}</span></button>`).join('');
+  const tBtns = [...tabs.children];
+  let sec = 0;
+  const showSector = (i, anim) => {
+    sec = i; const s = sectors[i];
+    tBtns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.tabIndex = i === j ? 0 : -1; });
+    card.setAttribute('aria-labelledby', 't-' + s[0]);
+    const fill = () => {
+      document.getElementById('cIcon').innerHTML = icons[s[0]];
+      document.getElementById('cCount').textContent = `0${i + 1} / 0${sectors.length}`;
+      document.getElementById('cName').innerHTML = bi(...s[1]);
+      document.getElementById('cDesc').innerHTML = bi(...s[2]);
+      document.getElementById('cChips').innerHTML = s[3].map(c => `<li>${bi(...c)}</li>`).join('');
+      card.classList.remove('swap');
+    };
+    if (anim) { card.classList.add('swap'); setTimeout(fill, 180); } else fill();
+  };
+  tBtns.forEach(b => b.addEventListener('click', () => showSector(+b.dataset.i, true)));
+  document.getElementById('cBtn').addEventListener('click', () => pickSector(sec));
+
+  /* steps */
+  const nav2 = document.getElementById('stepnav'), stage = document.getElementById('stage');
+  nav2.innerHTML = steps.map((s, i) => `<button type="button" role="tab" id="s-${i}" aria-controls="stage" aria-selected="false" data-i="${i}"><span class="n">0${i + 1}</span><b>${bi(...s[0])}</b></button>`).join('');
+  const sBtns = [...nav2.children];
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  let st = 0;
+  const showStep = (i, anim) => {
+    st = i; const s = steps[i];
+    sBtns.forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.classList.toggle('done', j < i); b.tabIndex = i === j ? 0 : -1; });
+    stage.setAttribute('aria-labelledby', 's-' + i);
+    prev.disabled = i === 0; next.disabled = i === steps.length - 1;
+    const fill = () => {
+      document.getElementById('sNum').textContent = '0' + (i + 1);
+      document.getElementById('sTitle').innerHTML = bi(...s[0]);
+      document.getElementById('sText').innerHTML = bi(...s[1]);
+      stage.classList.remove('swap');
+    };
+    if (anim) { stage.classList.add('swap'); setTimeout(fill, 180); } else fill();
+  };
+  sBtns.forEach(b => b.addEventListener('click', () => showStep(+b.dataset.i, true)));
+  prev.addEventListener('click', () => st > 0 && showStep(st - 1, true));
+  next.addEventListener('click', () => st < steps.length - 1 && showStep(st + 1, true));
+
+  /* arrow keys inside both tab lists */
+  const arrowKeys = (list, btns, show, cur) => list.addEventListener('keydown', e => {
+    const d = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0;
+    if (!d) return;
+    e.preventDefault(); const n = (cur() + d + btns.length) % btns.length; show(n, true); btns[n].focus();
+  });
+  arrowKeys(tabs, tBtns, showSector, () => sec);
+  arrowKeys(nav2, sBtns, showStep, () => st);
+
+  /* questions */
+  document.getElementById('qa').innerHTML = qa.map((q, i) => `<details${i === 0 ? ' open' : ''}><summary>${bi(...q[0])}<i aria-hidden="true"></i></summary><p>${bi(...q[1])}</p></details>`).join('');
+
+  /* contact: pick a sector, the email subject follows */
+  const pick = document.getElementById('pick'), mail = document.getElementById('mail'), mailLabel = document.getElementById('mailLabel');
+  pick.innerHTML = sectors.map((s, i) => `<button type="button" aria-pressed="false" data-i="${i}">${bi(...s[1])}</button>`).join('');
+  const pBtns = [...pick.children];
+  let chosen = -1;
+  const updateMail = () => {
+    const l = L();
+    const name = chosen >= 0 ? sectors[chosen][1][l] : '';
+    const subject = chosen >= 0 ? (l ? 'Demande de projet : ' : 'Project enquiry: ') + name : (l ? 'Demande de projet' : 'Project enquiry');
+    mail.href = 'mailto:cypherpunkspace@pm.me?subject=' + encodeURIComponent(subject);
+    mailLabel.textContent = chosen >= 0 ? (l ? 'Nous écrire : ' + name : 'Write about ' + name.toLowerCase()) : (l ? 'Nous écrire' : 'Write to us');
+  };
+  const pickSector = i => { chosen = i; pBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); updateMail(); };
+  pBtns.forEach(b => b.addEventListener('click', () => pickSector(chosen === +b.dataset.i ? -1 : +b.dataset.i)));
+
+  showSector(0, false); showStep(0, false); updateMail();
+
+  /* menu */
+  const items = [['#sectors', 'Sectors', 'Secteurs'], ['#how', 'How it works', 'Comment ça marche'], ['#questions', 'Questions', 'Questions'], ['#contact', 'Contact', 'Contact']];
+  document.getElementById('menuList').innerHTML = items.map(i => `<li><a href="${i[0]}">${bi(i[1], i[2])}</a></li>`).join('');
+  const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
+  const setOpen = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); };
+  btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('.panel a')) setOpen(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+
+  /* language */
+  const segs = [...document.querySelectorAll('.seg button')];
+  const setLang = l => {
+    root.dataset.l = l; root.lang = l;
+    segs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+    try { localStorage.setItem('cp-lang', l); } catch (e) {}
+    updateMail();
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('cp-lang'); } catch (e) {}
+  setLang(saved === 'fr' ? 'fr' : 'en');
+  segs.forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+
+  let ticking = false;
+  const place = () => { root.style.setProperty('--navtop', Math.max(16, 56 - scrollY) + 'px'); ticking = false; };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(place); } }, { passive: true });
+  place();
+
+  /* hero: coloured light behind vertical glass strips (WebGL) */
+  const cv = document.getElementById('glass');
+  const gl = cv.getContext('webgl', { antialias: false, alpha: false });
+  if (gl) {
+    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;
+vec3 B(vec2 p,vec2 c,vec2 s,vec3 k){vec2 d=(p-c)/s;return k*exp(-dot(d,d));}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R;float a=R.x/R.y;
+ float n=floor(clamp(R.x/160.,5.,10.));
+ float sx=uv.x*n,id=floor(sx),f=fract(sx);
+ float h=fract(sin(id*91.7)*437.5);
+ float x=(id+.5+(f-.5)*(1.7+h*.9)+(h-.5)*.7)/n;
+ float y=uv.y+(h-.5)*.22;
+ vec2 p=vec2(x*a,y);float t=T*.3;
+ vec3 c=vec3(0.);
+ c+=B(p,vec2(a*(.58+.14*sin(t*1.1)),.86+.10*sin(t*1.7)),vec2(.07,.17),vec3(.95,.30,.08));
+ c+=B(p,vec2(a*(.83+.10*sin(t*.9+2.)),.66+.16*cos(t*1.3)),vec2(.09,.22),vec3(.08,.20,.95));
+ c+=B(p,vec2(a*(.30+.16*cos(t*.8)),1.02+.05*sin(t*1.5)),vec2(.06,.14),vec3(.08,.22,.85));
+ c+=B(p,vec2(a*(.96+.05*cos(t*1.4)),.30+.16*sin(t*.7)),vec2(.10,.26),vec3(.26,.12,.62));
+ c+=B(p,vec2(a*(.70+.12*cos(t*.6+3.)),.42+.12*sin(t*1.1)),vec2(.05,.12),vec3(.85,.20,.06));
+ c+=B(p,vec2(a*M.x,M.y),vec2(.08,.2),vec3(.95,.38,.12));
+ float e=smoothstep(0.,.14,f)*(1.-smoothstep(.88,1.,f));
+ c*=.55+.45*e;
+ c*=smoothstep(.02,.8,uv.y*.85+uv.x*.4);
+ c=1.-exp(-c*1.25);
+ c+=vec3(.012)*(1.-smoothstep(0.,.012,f));
+ gl_FragColor=vec4(c+vec3(0.,0.,.016),1.);
+}`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const uR = gl.getUniformLocation(pr, 'R'), uT = gl.getUniformLocation(pr, 'T'), uM = gl.getUniformLocation(pr, 'M');
+      const m = { x: .74, y: .55, tx: .74, ty: .55 };
+      cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); m.tx = (e.clientX - r.left) / r.width; m.ty = 1 - (e.clientY - r.top) / r.height; });
+      cv.parentElement.addEventListener('pointerleave', () => { m.tx = .74; m.ty = .55; });
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let vis = true, raf = 0, t0 = performance.now();
+      const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; gl.viewport(0, 0, cv.width, cv.height); };
+      const draw = now => { gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, still ? 24 : 24 + (now - t0) / 1000); m.x += (m.tx - m.x) * .06; m.y += (m.ty - m.y) * .06; gl.uniform2f(uM, m.x, m.y); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+      const loop = now => { draw(now); raf = vis && !still ? requestAnimationFrame(loop) : 0; };
+      size(); draw(performance.now());
+      cv.previousElementSibling.style.display = 'none';
+      addEventListener('resize', () => { size(); draw(performance.now()); });
+      new IntersectionObserver(([e]) => { vis = e.isIntersecting && !document.hidden; if (vis && !raf && !still) raf = requestAnimationFrame(loop); }).observe(cv);
+      document.addEventListener('visibilitychange', () => { vis = !document.hidden; if (vis && !raf && !still) raf = requestAnimationFrame(loop); });
+    }
+  }
+}
+</script>
+</body>
+</html>
