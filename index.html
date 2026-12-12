@@ -42,7 +42,10 @@ main{position:relative;--ink:#f2f1ea;--ink2:rgba(242,241,234,.66);--line:rgba(24
 main section.block{position:relative;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-top:1px solid rgba(255,255,255,.08)}
 main .tabs button[aria-selected=true],main .stepnav button[aria-selected=true]{background:#f2f1ea;color:#0b0b0c}
 /* thin orange glow line along the top of each section */
-main section.block::before{content:"";position:absolute;top:-1px;left:50%;width:min(1100px,84%);height:1px;translate:-50% 0;background:linear-gradient(90deg,transparent,rgba(239,106,43,.35) 18%,#ef6a2b 50%,rgba(239,106,43,.35) 82%,transparent);box-shadow:0 0 14px 1px rgba(239,106,43,.55),0 0 42px 4px rgba(239,106,43,.18);pointer-events:none}
+main section.block::before{content:"";position:absolute;top:-1px;left:50%;width:min(1100px,84%);height:1px;translate:-50% 0;background:linear-gradient(90deg,transparent,rgba(239,106,43,.35) 18%,#ef6a2b 50%,rgba(239,106,43,.35) 82%,transparent);box-shadow:0 0 14px 1px rgba(239,106,43,.55),0 0 42px 4px rgba(239,106,43,.18);pointer-events:none;animation:throb 4.2s ease-in-out infinite}
+main section.block:nth-of-type(2)::before{animation-delay:-1.4s}
+main section.block:nth-of-type(3)::before{animation-delay:-2.8s}
+@keyframes throb{0%,100%{opacity:.35;scale:.72 1}45%{opacity:1;scale:1 1}55%{opacity:.9;scale:.98 1}}
 main .tabs button:hover{background:rgba(255,255,255,.06)}
 main .arrows button:hover:not(:disabled){background:rgba(255,255,255,.08)}
 main .qa summary i::before,main .qa summary i::after{background:#0b0b0c}
