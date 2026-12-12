@@ -39,7 +39,7 @@ section.block{padding:clamp(64px,8vw,104px) 0}
 @keyframes drift2{to{transform:translate(-30vw,30vh) scale(.9)}}
 @keyframes drift3{to{transform:translate(22vw,-34vh) scale(1.1)}}
 main{position:relative;--ink:#f2f1ea;--ink2:rgba(242,241,234,.66);--line:rgba(242,241,234,.14);color:var(--ink)}
-main section.block{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(40px) saturate(1.5);backdrop-filter:blur(40px) saturate(1.5);border-top:1px solid rgba(255,255,255,.08)}
+main section.block{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border-top:1px solid rgba(255,255,255,.08)}
 main .tabs button[aria-selected=true],main .stepnav button[aria-selected=true]{background:#f2f1ea;color:#0b0b0c}
 main .tabs button:hover{background:rgba(255,255,255,.06)}
 main .arrows button:hover:not(:disabled){background:rgba(255,255,255,.08)}
@@ -85,14 +85,15 @@ main .qa details[open] summary i::before,main .qa details[open] summary i::after
 .hero{position:relative;height:calc(100svh - 44px);min-height:600px;background:#000004;color:#fff;overflow:hidden}
 .hero canvas,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .fallback{background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 12.5%),radial-gradient(20% 40% at 60% 15%,rgba(239,106,43,.5),transparent 70%),radial-gradient(22% 45% at 84% 30%,rgba(40,80,240,.45),transparent 70%),#000004}
-.hero .emb{position:absolute;right:clamp(24px,10vw,180px);top:44%;width:min(38vh,24vw);height:auto;translate:0 -50%;opacity:0;animation:embin 1.6s var(--ease) .25s forwards;pointer-events:none}
+.hero .emb{position:absolute;z-index:1;right:clamp(24px,10vw,180px);top:44%;width:min(38vh,24vw);height:auto;translate:0 -50%;opacity:0;animation:embin 1.6s var(--ease) .25s forwards;pointer-events:none}
 .e-saw,.e-orbit{transform-box:view-box;transform-origin:50px 50px}
 .e-saw{animation:spin 10s linear infinite reverse}
 .e-orbit{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes embin{from{opacity:0;scale:.92}to{opacity:.92;scale:1}}
 @media(max-width:760px){.hero .emb{width:40vw;top:28%;right:24px}}
-.hero .inner{position:absolute;left:0;right:0;bottom:clamp(48px,11vh,120px)}
+.hero::after{content:"";position:absolute;left:0;bottom:0;width:min(760px,80%);height:60%;background:radial-gradient(120% 100% at 0 100%,rgba(0,0,4,.78),rgba(0,0,4,.45) 45%,transparent 75%);pointer-events:none}
+.hero .inner{position:absolute;z-index:1;left:0;right:0;bottom:clamp(48px,11vh,120px)}
 .hero h1{font:400 clamp(52px,6.6vw,88px)/1.02 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;max-width:10em}
 .hero h1 em{font-style:italic}
 .hero .row{display:flex;align-items:center;gap:24px;margin-top:28px;flex-wrap:wrap}
@@ -111,7 +112,7 @@ main .qa details[open] summary i::before,main .qa details[open] summary i::after
 .tabs button .n{margin-left:auto;font:500 12px "Geist Mono",monospace;letter-spacing:.04em;opacity:.7}
 .tabs button:hover{background:rgba(21,32,27,.05);color:var(--ink)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--on)}
-.card{position:relative;border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%);-webkit-backdrop-filter:blur(24px) saturate(1.2);backdrop-filter:blur(24px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18);color:var(--on);padding:clamp(24px,3vw,40px);min-height:420px;display:flex;flex-direction:column;overflow:hidden}
+.card{position:relative;border-radius:12px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18);color:var(--on);padding:clamp(24px,3vw,40px);min-height:420px;display:flex;flex-direction:column;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:radial-gradient(rgba(242,241,234,.07) 1px,transparent 1.3px);background-size:20px 20px;pointer-events:none}
 .card>*{position:relative}
 .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -140,14 +141,14 @@ main .qa details[open] summary i::before,main .qa details[open] summary i::after
 /* step-through */
 .how{background:#e9e8df}
 .stepnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:40px}
-.stepnav button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 16px 16px;border:0;border-radius:8px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:pointer;text-align:left;transition:background-color .2s var(--ease)}
+.stepnav button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 16px 16px;border:0;border-radius:8px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:pointer;text-align:left;transition:background-color .2s var(--ease)}
 .stepnav button::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 2px 2px;background:var(--line)}
 .stepnav button::after{content:"";position:absolute;left:16px;top:0;height:3px;width:0;border-radius:0 0 2px 2px;background:var(--acc);transition:width .4s var(--ease)}
 .stepnav button.done::after,.stepnav button[aria-selected=true]::after{width:calc(100% - 32px)}
 .stepnav .n{font:500 12px "Geist Mono",monospace;letter-spacing:.04em;color:var(--acc)}
 .stepnav b{font-weight:500;font-size:18px;letter-spacing:-.01em}
 .stepnav button[aria-selected=true]{background:var(--ink);color:var(--on)}
-.stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center;margin-top:8px;padding:clamp(24px,3vw,40px);border-radius:8px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);min-height:200px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center;margin-top:8px;padding:clamp(24px,3vw,40px);border-radius:8px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);min-height:200px}
 .stage .num{font:400 clamp(72px,9vw,128px)/1 "Instrument Serif",Georgia,serif;color:var(--acc)}
 .stage h3{font-size:clamp(26px,2.4vw,34px);letter-spacing:-.02em}
 .stage p{margin-top:10px;color:var(--ink2);font-size:17px;max-width:50ch}
@@ -194,6 +195,8 @@ footer ul.links a:hover{color:var(--on)}
 
 @media(max-width:860px){.explorer{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:72px;font-size:16px;padding:10px 12px}.tabs button .n{display:none}.card{min-height:0}.stepnav{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:560px){.langbar .draft{display:none}.hero h1{font-size:48px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid{grid-template-columns:minmax(0,1fr)}.qa details p{padding-right:0}}
+@media(prefers-reduced-transparency:reduce){.aura{display:none}main section.block{background:#0b0b0c}.card,.stage,.stepnav button{background:#17171a!important}.card,.stage,.stepnav button,main section.block,.nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.nav{background:#0a0a0c}}
+@media(forced-colors:active){.aura,.hero::after{display:none}.tabs button[aria-selected=true],.stepnav button[aria-selected=true]{outline:3px solid Highlight;outline-offset:-3px}.card,.stage,.stepnav button{border:1px solid CanvasText}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.hero .inner>*{opacity:1;transform:none}.hero .emb{opacity:.92}}
 </style>
 </head>
